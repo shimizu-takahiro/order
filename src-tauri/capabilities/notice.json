@@ -1,0 +1,28 @@
+{
+  "identifier": "notice",
+  "windows": ["popup"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-get-appearance",
+    "allow-current-notice",
+    "core:window:allow-start-dragging",
+    "allow-notice-rendered",
+    "allow-dismiss-notice",
+    "allow-chat-snapshot",
+    "allow-chat-rendered",
+    "allow-chat-hide",
+    "allow-chat-begin-popup-input",
+    "allow-chat-end-popup-input",
+    "allow-chat-reply",
+    "allow-chat-stop",
+    "allow-chat-retry",
+    "allow-chat-decide",
+    "allow-chat-elicit",
+    "allow-chat-open-link",
+    "allow-chat-last-answer",
+    "allow-chat-return-to-bar",
+    "allow-move-surface",
+    "allow-resize-popup"
+  ]
+}

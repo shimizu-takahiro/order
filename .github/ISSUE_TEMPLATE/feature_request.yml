@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an improvement, new PKM adapter, or UX enhancement for Order.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe the workflow gap or friction you want to solve.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you envision this working (keyboard shortcuts, Settings controls, output format, etc.).
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Launcher & keyboard UX
+        - Appearance & theming
+        - AI popup & ACP agents
+        - Notes & Vault / PKM adapters
+        - Custom commands & scripts
+        - External presenter / 3D character integration
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or alternative designs you considered.

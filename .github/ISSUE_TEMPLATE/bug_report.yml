@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a bug, crash, or visual issue in Order on Windows 11.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! For security vulnerabilities, please follow [SECURITY.md](../../SECURITY.md) instead of opening a public issue.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected to happen instead.
+      placeholder: When I press Alt+Space and run...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps needed to reproduce the issue.
+      placeholder: |
+        1. Open Order with Alt+Space
+        2. ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Order version & install type
+      description: e.g., 0.2.0 NSIS installer, 0.2.0 portable ZIP, or built from source (commit SHA)
+      placeholder: "0.2.0 portable ZIP"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows 11 version / display setup
+      description: e.g., Windows 11 24H2, 150% DPI scaling, multi-monitor / HDR
+      placeholder: "Windows 11 24H2, single monitor 100%"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Launcher & hotkeys
+        - Appearance & glass / tint
+        - AI popup & ACP agents
+        - Notes & Vault (Obsidian / Logseq / Zettlr / Foam / Markdown)
+        - Attachments & screen capture
+        - Workspace search (Find / Grep)
+        - Settings & custom commands
+        - Installer / build / CI
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context, logs, or screenshots
+      description: Include relevant config snippets (redact private paths/tokens), PKM app or agent CLI version, or screenshots.

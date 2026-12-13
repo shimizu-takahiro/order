@@ -1,0 +1,17 @@
+{
+  "identifier": "settings",
+  "windows": ["settings"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-get-appearance",
+    "allow-settings-load",
+    "allow-settings-save",
+    "allow-settings-test-prompt",
+    "allow-settings-preview-command",
+    "allow-settings-test-command",
+    "allow-settings-open-config",
+    "allow-settings-pick-path",
+    "allow-settings-close"
+  ]
+}

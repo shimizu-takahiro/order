@@ -1,0 +1,16 @@
+# Dependency licenses
+
+Run `npm.cmd run check:licenses` to check the locked Cargo graph and the npm lockfile. Cargo metadata includes all target platforms and the workspace's build, development and enabled optional dependencies. The npm check visits every lockfile entry, including platform-specific optional packages. The check requires the project license and a permitted choice for every package. Add `-- --list` to see the selected license terms. Windows CI runs the same check on every ref.
+
+## Cargo patches
+
+- `dirs-sys` 0.5.0 is sourced from the [published crates.io archive](https://crates.io/crates/dirs-sys/0.5.0). Its SHA-256 is `e01a3366d27ee9890022452ee61b2b63a67e6f13f58900b651ff5665f0bb1fab` and the package records upstream commit `8bcd4aa2c35990d57a2cff2953793525fc42709c`. Order uses standard Rust `Option` equality in the Unix XDG parser and removes the `option-ext` import and dependency. The original [MIT](../vendor/dirs-sys/LICENSE-MIT) and [Apache-2.0](../vendor/dirs-sys/LICENSE-APACHE) license files accompany the patch. Remove the patch when the locked `dirs` dependency can use a permissively licensed upstream release without `option-ext`.
+- `dom_query` 0.30.0 is an [Order-authored MIT adapter](../vendor/dom-query/src/lib.rs) limited to the HTML operations used by `tauri-utils` 2.11.0 and `tauri-codegen` 2.8.0. Its package name and version select it for that Cargo dependency. It handles Tauri's four selectors directly and reports any new selector as an error. The [html5ever parser and serializer](https://crates.io/crates/html5ever/0.40.1) handle HTML syntax, raw text and escaping. [RcDom](https://crates.io/crates/markup5ever_rcdom/0.40.1%2Bunofficial) supplies the tree for trusted local pages processed at build time. RcDom is maintained as a parser test fixture and is unsuitable for arbitrary input. Review this dependency before enabling Tauri's runtime `webview-data-url` feature. Remove the adapter when Tauri can handle the same HTML operations using a permissive dependency graph.
+
+After a Tauri upgrade, review its HTML call sites and run `cargo test --locked -p order --test bundled_html`. The tests exercise Tauri's CSP handling, nonces and script hashes on the launcher, notice and settings page sources.
+
+## Release artifacts
+
+The [release build](release-qualification.md) checks native and UI evidence in addition to package declarations. It includes notices for the WebView2 static loader and the selected NSIS components. Order requires WebView2 and the x64 VC runtime on the system. See [asset identities and license texts](release-assets.md), [WebView2 distribution files](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution#files-to-ship-with-the-app) and [the SDK license](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3800.47/License).
+
+Markdown rendering embeds the `two-face` newline-aware syntax definitions curated by `bat`. The release supplements package notices with the 74 license blocks for syntax definitions in the [locked release's full acknowledgements](https://codeberg.org/CosmicHarper/two-face/src/tag/v0.5.3+bat-0.27.0/generated/acknowledgements_full.md). Changes to this collection require a new comparison against the bundled data and its upstream license records.

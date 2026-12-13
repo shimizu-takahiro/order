@@ -1,0 +1,25 @@
+# Keep LF in the repository and working tree on every platform, so
+# committed bindings, hashes and byte-compared fixtures stay stable
+# regardless of a contributor's core.autocrlf setting.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.zip binary
+*.exe binary
+*.dll binary
+
+# Generated files: collapsed by default in GitHub diffs, excluded from language stats
+Cargo.lock linguist-generated=true
+package-lock.json linguist-generated=true
+ui/src/types.ts linguist-generated=true
+
+# Third-party license and notice texts are not project source
+tools/release/license-sources/** linguist-vendored
+tools/release/asset-notices/** linguist-vendored
+vendor/dirs-sys/** linguist-vendored

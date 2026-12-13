@@ -1,0 +1,46 @@
+[package]
+license.workspace = true
+name = "order"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+winreg = "0.56"
+order-app = { path = "../crates/order-app" }
+order-core = { path = "../crates/order-core", features = ["markdown"] }
+order-win = { path = "../crates/order-win" }
+order-agent = { path = "../crates/order-agent" }
+anyhow = "1"
+dunce = "1"
+chrono = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["tray-icon", "image-png", "protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+webview2-com = "0.39"
+notify = "8"
+tokio = { version = "1", features = ["time", "net"] }
+tempfile = "3"
+image = { version = "0.25", default-features = false, features = ["bmp", "png", "jpeg", "gif", "webp", "ico", "tiff"] }
+base64 = "0.23"
+uuid = { version = "1", features = ["v4"] }
+mime_guess = "2"
+html5ever = "0.40"
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "native-tls"] }
+windows = { version = "0.62", features = ["Win32_Foundation"] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[dev-dependencies]
+sha2 = "0.11"
+tauri-utils = { version = "2.11", features = ["html-manipulation-2"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Security", "Win32_System_StationsAndDesktops", "Win32_System_JobObjects", "Win32_System_Pipes", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse"] }

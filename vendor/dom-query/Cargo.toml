@@ -1,0 +1,11 @@
+[package]
+name = "dom_query"
+version = "0.30.0"
+edition = "2021"
+publish = false
+license = "MIT"
+description = "Order's HTML build adapter for Tauri's html2 module"
+
+[dependencies]
+html5ever = "0.40.1"
+markup5ever_rcdom = "0.40.1"

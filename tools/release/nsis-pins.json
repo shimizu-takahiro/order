@@ -1,0 +1,48 @@
+{
+  "tauriVersion": "2.13.0",
+  "installerTarget": "x86-unicode",
+  "compression": "zlib",
+  "nsisVersion": "3.13",
+  "nsisArchive": {
+    "url": "https://github.com/tauri-apps/binary-releases/releases/download/nsis-3.13/nsis-3.13.zip",
+    "sha256": "ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8"
+  },
+  "pluginVersion": "0.6.1",
+  "pluginArchive": {
+    "url": "https://github.com/tauri-apps/nsis-tauri-utils/releases/download/nsis_tauri_utils-v0.6.1/nsis_tauri_utils.zip",
+    "sha256": "83aede92017ac290a7f2bd606b01950cab2c0e88093d5f2dc9d2ae83bd94db96"
+  },
+  "cacheFiles": {
+    "NSIS-3.13/Contrib/Graphics/Checks/modern.bmp": "5ac685bb79e6fe75e6e54b9fd4e9524d8da6bc8acb269f50c42bf372af671570",
+    "NSIS-3.13/Contrib/Graphics/Header/nsis.bmp": "766a893fe962aefd27c574cb05f25cf895d3fc70a00db5a6fa73d573f571aefc",
+    "NSIS-3.13/Contrib/Graphics/Icons/modern-install.ico": "95c36884a12b4bde8db9a3587f7bdb05e7232a4e9a095202ace4eba693412e05",
+    "NSIS-3.13/Contrib/Graphics/Icons/modern-uninstall.ico": "5037c877cb134c1cd303367cfcc2afecb0517522ff8ad98544d4eb158ddc6bda",
+    "NSIS-3.13/Contrib/Graphics/Wizard/win.bmp": "3ad2dc318056d0a2024af1804ea741146cfc18cc404649a44610cbf8b2056cf2",
+    "NSIS-3.13/Contrib/Language files/English.nlf": "1af27bb146b370531de867dc8eaabb8203504c488294b01a0980e2e6f5a84ea0",
+    "NSIS-3.13/Contrib/Language files/English.nsh": "fed90afdc8ae0da8babf0fc6b8c7155cf22fd5c153c0d2e7f24a4e8c934ad45d",
+    "NSIS-3.13/Contrib/Modern UI 2/Deprecated.nsh": "a42a6cca1d7b9396415e834b8547c5ec873184f4c100c650f67754f5842e37c5",
+    "NSIS-3.13/Contrib/Modern UI 2/Interface.nsh": "8a2aaff78ef29edbae4c7f15adda5bebbfdfbb67c39de953939f78a98d97af54",
+    "NSIS-3.13/Contrib/Modern UI 2/Localization.nsh": "608bbc728d486fa9267fbf4be3e8961d6cc752ff6b89d990dbd8afb515712b35",
+    "NSIS-3.13/Contrib/Modern UI 2/MUI2.nsh": "dcbfe0e515fec5c7fbb38917419004fbc85285ae09ee444ddf6675a761229f25",
+    "NSIS-3.13/Contrib/Modern UI 2/Pages.nsh": "5cb67424fe2dec1a8e8870c5329d56572e7b396b3ec76192ca288e39695e1896",
+    "NSIS-3.13/Contrib/Modern UI 2/Pages/Components.nsh": "38f553cd4088aa6af9f258dbc4835e5d3ae1d6b6848c5396d83841532c2bca08",
+    "NSIS-3.13/Contrib/Modern UI 2/Pages/Directory.nsh": "4e52d5328c53252837e577bcb2d4d0578e44e55672c742f7ce3795a4f697aa28",
+    "NSIS-3.13/Contrib/Modern UI 2/Pages/Finish.nsh": "700255fec4c1e9ed3e3e05672bbcbe6f4de48e21e4cd85be6f34771725725a91",
+    "NSIS-3.13/Contrib/Modern UI 2/Pages/InstallFiles.nsh": "261926dd6761321599820403603401dc54cdf77fc54967edb2d0af4f842feeb1",
+    "NSIS-3.13/Contrib/Modern UI 2/Pages/License.nsh": "5a0e23d50459dd45efe7e03fad862abd76deae8bc007148d24be7f5b5e2ecc7c",
+    "NSIS-3.13/Contrib/Modern UI 2/Pages/StartMenu.nsh": "454f9027e5ebdfbe5d27cb6e2352071f7ebdb671d1810bf466f222824e680a1f",
+    "NSIS-3.13/Contrib/Modern UI 2/Pages/UninstallConfirm.nsh": "c5a18ac6086fe8519800e3743746a918c00522228accb3b547e281c170e58e46",
+    "NSIS-3.13/Contrib/Modern UI 2/Pages/Welcome.nsh": "d1bcc9899e10eece70623feaf26ef6bc2181b8a0fdb6781f6cd6087313d7e65d",
+    "NSIS-3.13/Include/MUI2.nsh": "2c847d2009b55ff46f8bc1591ffda00f0194fb08ffebc0876cda669b7957b396",
+    "NSIS-3.13/NSIS.exe": "78e17de55fa013be7620487e85b6676c204c6c51d7ebabb74ee8a9cfce6252a0",
+    "NSIS-3.13/Plugins/x86-unicode/LangDLL.dll": "3c8b2629048c118e4fcf80188cbcdaad3a668270e49fd95d2809feccc98fe220",
+    "NSIS-3.13/Plugins/x86-unicode/NSISdl.dll": "d3e61c4df837625ac0503cea5b6765a04d37fc35399899a5503b53a3108bfbf6",
+    "NSIS-3.13/Plugins/x86-unicode/StartMenu.dll": "39870682e7d1c026cd2b33ca25591db28250dde17de7eb1feec404222d534ffc",
+    "NSIS-3.13/Plugins/x86-unicode/System.dll": "afe032f942e2ed0bf7494ec08ba813f5739fb522c640bde81d30ecaf9f894432",
+    "NSIS-3.13/Plugins/x86-unicode/nsDialogs.dll": "9c76f4d53ceee2a471c936e0899688405e1009ce962d140e9acb49ed68d114cb",
+    "NSIS-3.13/Stubs/uninst": "ba82bb5d90262417a18cec6631bbd8b880020eb159b45f264a9145196dfb8f3a",
+    "NSIS-3.13/Stubs/zlib_solid-x86-unicode": "5c376c4b417d81cb17fcb576471b64abb49d6d99ef75699d4968d803ea5d5f4e",
+    "NSIS-3.13/makensis.exe": "4ec390d0f96f9728507fbc2f4e91311dd90bfc6c8ddfe2159357b3651ae151c0",
+    "NSIS-plugins/nsis_tauri_utils-0.6.1/Plugins/x86-unicode/nsis_tauri_utils.dll": "fc918620b9b0cf5166bf2d341e961c60a10b27161f668225e6bff41e5371a8b9"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "order-launcher",
+  "version": "0.2.0",
+  "description": "Fast, keyboard-driven Windows 11 command launcher, PKM note capture bar, and ACP AI-chat companion.",
+  "keywords": [
+    "windows",
+    "launcher",
+    "tauri",
+    "ai-agent",
+    "acp",
+    "pkm",
+    "markdown",
+    "obsidian",
+    "logseq",
+    "productivity"
+  ],
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://github.com/shimizu-takahiro/order#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shimizu-takahiro/order.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shimizu-takahiro/order/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build --no-bundle",
+    "installer": "npm run release:prepare",
+    "release:prepare": "powershell.exe -NoProfile -NonInteractive -File tools/release.ps1",
+    "release:verify": "powershell.exe -NoProfile -NonInteractive -File tools/release.ps1 -VerifyOnly",
+    "types": "cargo run --quiet --locked -p order-app --features bindings --example shell_types",
+    "dev:ui": "npm run types && vite --config ui/vite.config.ts",
+    "build:ui": "npm run types && vite build --config ui/vite.config.ts",
+    "check": "svelte-check --tsconfig ui/tsconfig.json",
+    "check:commands": "node tools/check-commands.mjs",
+    "check:licenses": "node tools/check-licenses.mjs",
+    "test": "node --test ui/tests/*.test.ts tools/*.test.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "svelte": "^5.60.2"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "6.2.4",
+    "@tauri-apps/cli": "^2.13.0",
+    "@types/node": "^24",
+    "svelte-check": "^4.7.9",
+    "typescript": "^5.9.3",
+    "vite": "7.3.8"
+  }
+}

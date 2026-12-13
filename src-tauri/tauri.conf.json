@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Order",
+  "version": "0.2.0",
+  "identifier": "io.github.shimizu-takahiro.order",
+  "build": {
+    "beforeDevCommand": "npm run dev:ui",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build:ui",
+    "frontendDist": "../ui/dist",
+    "windows": { "staticVCRuntime": false }
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "launcher",
+        "title": "Order",
+        "url": "launcher.html",
+        "width": 750,
+        "height": 246,
+        "visible": false,
+        "focus": false,
+        "decorations": false,
+        "resizable": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "dragDropEnabled": false,
+        "browserAcceleratorKeys": false
+      },
+      {
+        "label": "popup",
+        "title": "Order notice",
+        "url": "popup.html",
+        "width": 420,
+        "height": 64,
+        "visible": false,
+        "focus": false,
+        "decorations": false,
+        "resizable": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "dragDropEnabled": false,
+        "browserAcceleratorKeys": false
+      }
+    ],
+    "security": {
+      "assetProtocol":{"enable":true,"scope":[]},
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost data:; connect-src ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": {
+    "active": true, "targets": ["nsis"], "icon": ["icons/order.ico","icons/order.png"],
+    "publisher": "Order",
+    "shortDescription":"Command launcher for Windows, workspaces, notes and AI conversations",
+    "windows":{
+      "webviewInstallMode": { "type": "skip" },
+      "bundleVCRuntime": false,
+      "nsis":{"installMode":"currentUser","installerHooks":"installer/hooks.nsh","compression":"zlib"}
+    }
+  }
+}

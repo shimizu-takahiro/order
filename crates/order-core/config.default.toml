@@ -1,0 +1,91 @@
+[hotkeys]
+launcher = "Alt+Space"
+popup = "Alt+Shift+Space"
+
+[launcher]
+monitor = "active-window"
+top = "center"
+hide_on_blur = "when-empty"
+draft_keep_seconds = 120
+ime_off_on_summon = false
+default_action = "ask"
+pinned = ["todo", "done", "ask"]
+
+[appearance]
+backdrop = "acrylic"
+refraction = true
+tint_strength = 35 # 0 (fully transparent) to 100 (fully solid)
+
+[editor]
+code = "auto" # or a single-quoted absolute path to Code.exe
+
+[search]
+batch_size = 20 # maximum rows per batch
+max_hits = 100
+time_budget_ms = 2000
+max_entries = 100000 # includes ignored and hidden entries within walked folders
+max_total_bytes = 33554432 # 32 MiB for file contents and ignore rules
+max_file_bytes = 1048576 # 1 MiB per GREP file
+max_line_bytes = 65536 # 64 KiB per GREP line
+snippet_chars = 160
+
+[popup]
+corner = "bottom-right"
+auto_hide_seconds = 0 # hide this many seconds after an answer finishes; 0 = never
+
+[vault]
+kind = "auto" # auto, obsidian, logseq, zettlr, foam, or markdown
+path = "auto" # auto, a single-quoted absolute folder path, or ~
+# daily_folder, daily_format and daily_template override the vault's daily note layout.
+# attachment_folder, link_style (wikilink, markdown) and image_embed (file, base64) control attachments.
+# task_style (auto, checkbox, logseq), note_template and open_with (auto, obsidian, logseq, code, default-app, reveal) customize output and opening.
+
+[attachments]
+image_name = "Pasted image {timestamp}"
+
+[actions.todo]
+aliases = ["todo", "t"]
+heading = "Tasks"
+line = "- [ ] {text}"
+[actions.done]
+aliases = ["done", "d"]
+heading = "Tasks"
+lookback_days = 7
+stamp = ""
+[actions.note]
+heading = "Captured"
+[actions.ask]
+aliases = ["ask", "a"]
+image_max_edge = 2000
+agent = "copilot"
+save_heading = "Captured"
+
+[agents.copilot]
+model = ""
+permission = "ask"
+command = "auto" # or an absolute path to the native Copilot CLI executable
+
+[[workspaces]]
+name = "home"
+path = "~"
+# Optional workspace overrides: agent, model, permission (ask, deny-requests, allow-all).
+
+# Prompts use the workspace agent unless you add an agent to the target.
+# [commands.brief]
+# enabled = true
+# title = "Brief"
+# aliases = ["brief", "b"]
+# [commands.brief.target]
+# kind = "prompt"
+# template = "Summarize the following in three bullets.\n{text}"
+# agent = "gemini"
+
+# Use a dedicated local directory for scripts you trust.
+# [[script_folders]]
+# path = 'C:\Users\YourName\Scripts\PowerShell'
+# interpreter = 'C:\Program Files\PowerShell\7\pwsh.exe'
+# Start each script with a comment such as "# @order.title Format text".
+
+# Optional [agents.gemini], [agents.claude] and [agents.codex] sections accept
+# command, model and permission, just like [agents.copilot].
+# Additional [agents.<id>] profiles require an absolute command path.

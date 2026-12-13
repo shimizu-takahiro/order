@@ -1,0 +1,14 @@
+node_modules/
+target/
+dist/
+ui/dist/
+.env
+.env.*
+.vscode/
+.idea/
+.tmp/
+*.swp
+.DS_Store
+Thumbs.db
+*.log
+/references/

@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/order-app", "crates/order-core", "crates/order-win", "crates/order-agent", "src-tauri"]
+exclude = ["vendor/dirs-sys", "vendor/dom-query"]
+
+[workspace.package]
+license = "MIT"
+version = "0.2.0"
+edition = "2021"
+publish = false
+repository = "https://github.com/shimizu-takahiro/order"
+homepage = "https://github.com/shimizu-takahiro/order"
+
+[patch.crates-io]
+dirs-sys = { path = "vendor/dirs-sys" }
+dom_query = { path = "vendor/dom-query" }

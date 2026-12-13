@@ -1,0 +1,53 @@
+name: Windows checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: rustup default stable
+      - run: rustup component add clippy
+      - run: npm ci --ignore-scripts
+      - run: npm run check:commands
+      - run: npm test
+      - run: npm run build:ui
+      - name: Verify committed TypeScript bindings
+        run: git diff --exit-code -- ui/src/types.ts
+      - run: npm run check
+      - run: cargo clippy --locked --workspace --lib --tests -- -D warnings
+      - run: cargo test --locked --workspace
+      - run: cargo build --locked -p order --features custom-protocol
+
+  licenses:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: rustup default stable
+      - name: Require permissive licenses for locked dependencies
+        run: npm run check:licenses

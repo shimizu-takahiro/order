@@ -1,0 +1,285 @@
+:root {
+  color-scheme: light dark;
+
+  /* Light theme — Crisp Porcelain & Studio Alabaster */
+  --surface-solid: #fafbfc;
+  --surface-elevated: #ffffff;
+  --subtle-fill: #f0f2f6;
+  --nav-fill: #f4f5f8;
+  --hover-fill: #e7ebf2;
+  --selection-base: #eaeef5;
+
+  --text: #111318;
+  --text-secondary: #464e5e;
+  --text-tertiary: #545c6d;
+  --text-muted-solid: #545c6d;
+
+  --glass-label-high: #14171f;
+  --glass-description-high: #1a1e28;
+  --glass-metadata-high: #1f2430;
+  --glass-border-high: #2e3545;
+  --glass-contrast-falloff: 50%;
+
+  --border: #dce0e8;
+  --control-border: #70798b;
+  --glass-edge: #11131824;
+  --glass-hairline: #11131817;
+  --glass-glint: #ffffffeb;
+  --glass-shadow: #1113181a;
+  --glass-text-shadow-color: #ffffff;
+  --drop-wash: #fafbfcb8;
+  --chrome-sheen: #11131808;
+
+  /* Native Windows accent + signature warm-coral fallback (zero purple slop) */
+  --accent-fallback: #d94e3b;
+  --accent-ink: var(--native-accent-light-ink, #9f291c);
+  --accent-fill-anchor: #b83727;
+  --accent-label-dark: #111318;
+  --accent-label-light: #ffffff;
+  --accent-light-surface: #b6b8be;
+  --accent-dark-surface: #52555d;
+  --accent-label-fallback: var(--accent-label-light);
+  --accent-hover-fallback: var(--accent-label-dark);
+
+  /* Semantic action identities — clean, restrained, distinct */
+  --action-create-ink: #0f634c;
+  --action-create-fill: #e1f4ed;
+  --action-complete-ink: #7a4b06;
+  --action-complete-fill: #fdf0d5;
+  --action-conversation-ink: #9f291c;
+  --action-conversation-fill: #fdeae7;
+  --action-find-ink: #135287;
+  --action-find-fill: #e2effb;
+  --action-launch-ink: #474d5c;
+  --action-launch-fill: #ebedf3;
+
+  --warning: #764705;
+  --warning-fill: #fcf0d6;
+  --error: #911a2c;
+  --error-fill: #fce8ec;
+
+  --code-background: #f1f3f7;
+  --code-inline-background: #e9ecf3;
+  --code-header-background: #e7ebf2;
+  --syntax-comment: #5b6374;
+  --syntax-string: #255b26;
+  --syntax-number: #923a1e;
+  --syntax-keyword: #8c2b4a;
+  --syntax-function: #175285;
+  --syntax-type: #735008;
+  --syntax-tag: #9c2934;
+  --syntax-escape: #155c60;
+
+  --accent-source: var(--windows-accent, var(--accent-fallback));
+  --accent-hover-weight: 10%;
+  --selection-weight: 8%;
+  --accent-fill: var(--native-accent-fill, var(--accent-fill-anchor));
+  --on-accent: var(--native-accent-label, var(--accent-label-fallback));
+  --accent-hover: color-mix(in srgb, var(--native-accent-hover-tint, var(--accent-hover-fallback)) var(--accent-hover-weight), var(--accent-fill));
+  --selected-fill: color-mix(in srgb, var(--accent-source) var(--selection-weight), var(--selection-base));
+  --focus: var(--accent-ink);
+  --selection-marker: var(--accent-ink);
+  --dialog-scrim: color-mix(in srgb, #0b0c10 48%, transparent);
+  --popover-shadow: 0 10px 28px -6px #0f131a29, 0 2px 6px -1px #0f131a14;
+
+  /* Full-range glass tint: 0% is completely transparent, 100% is solid fill. */
+  --tint-level: 0.35;
+  --tint-min: 0%;
+  --tint-range: 100%;
+  --tint-opacity: calc(var(--tint-min) + var(--tint-range) * var(--tint-level));
+  --glass-text-shadow: 0 1px 2px color-mix(in srgb, var(--glass-text-shadow-color) calc((1 - var(--tint-level)) * 72%), transparent);
+  --glass-contrast-weight: calc(100% - var(--glass-contrast-falloff) * var(--tint-level));
+  --glass-label: color-mix(in srgb, var(--glass-label-high) var(--glass-contrast-weight), var(--text-secondary));
+  --glass-description: color-mix(in srgb, var(--glass-description-high) var(--glass-contrast-weight), var(--text-tertiary));
+  --glass-metadata: color-mix(in srgb, var(--glass-metadata-high) var(--glass-contrast-weight), var(--text-muted-solid));
+  --glass-control-border: color-mix(in srgb, var(--glass-border-high) var(--glass-contrast-weight), var(--control-border));
+  --surface-tint: color-mix(in srgb, var(--surface-solid) var(--tint-opacity), transparent);
+  --edit-layer: transparent;
+  --read-layer: transparent;
+  --chrome-layer: var(--chrome-sheen);
+  --bevel-light: var(--glass-glint);
+  --bevel-shadow: var(--glass-shadow);
+
+  /* Typography */
+  --font-ui: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', 'Cascadia Mono', 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --type-xs: 11px;
+  --type-sm: 12px;
+  --type-label: 13px;
+  --type-body: 14px;
+  --type-lead: 15.5px;
+  --type-editor: 17px;
+  --type-title: 19px;
+  --type-display: 22px;
+  --line-tight: 1.25;
+  --line-body: 1.42;
+  --line-relaxed: 1.58;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Geometry — aligns --radius-window (8px) with Windows 11 DWMWCP_ROUND */
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 9px;
+  --radius-window: 8px;
+  --border-width: 1px;
+  --focus-width: 2px;
+
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  --key-width: 20px;
+  --icon-badge-size: 28px;
+  --attachment-thumbnail-size: 24px;
+  --chip-height: 28px;
+  --control-compact: 28px;
+  --control-height: 34px;
+  --composer-height: 54px;
+  --result-row-height: 42px;
+  --footer-height: 40px;
+  --launcher-height: 520px;
+  --result-height: 392px;
+  --preview-height: 210px;
+  --preview-image-height: 150px;
+  --activity-height: 185px;
+  --execution-detail-height: 230px;
+  --execution-output-height: 164px;
+  --inline-detail-height: 116px;
+  --chip-max-width: 220px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --motion-fast: 100ms;
+  --motion-normal: 160ms;
+  --blur-refraction: 10px;
+
+  font: var(--type-body)/var(--line-body) var(--font-ui);
+  accent-color: var(--accent-fill);
+  color: var(--text);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark theme — Deep Neutral Obsidian Charcoal (Raycast / T3 Code / Orca inspired) */
+    --surface-solid: #111215;
+    --surface-elevated: #17191e;
+    --subtle-fill: #191b21;
+    --nav-fill: #0d0e11;
+    --hover-fill: #20232b;
+    --selection-base: #1b1e26;
+
+    --text: #f4f5f7;
+    --text-secondary: #acb2be;
+    --text-tertiary: #959ca9;
+    --text-muted-solid: #8b92a0;
+
+    --glass-label-high: #f2f4f8;
+    --glass-description-high: #eaeef5;
+    --glass-metadata-high: #e2e6f0;
+    --glass-border-high: #cfd4e0;
+    --glass-contrast-falloff: 50%;
+
+    --border: #262932;
+    --control-border: #6c7382;
+    --glass-edge: #ffffff24;
+    --glass-hairline: #ffffff14;
+    --glass-glint: #ffffff30;
+    --glass-shadow: #00000070;
+    --glass-text-shadow-color: #000000;
+    --drop-wash: #111215cc;
+    --chrome-sheen: #ffffff07;
+
+    --accent-fallback: #ff6b57;
+    --accent-ink: var(--native-accent-dark-ink, #ff998a);
+    --accent-fill-anchor: #ff7a66;
+    --accent-label-fallback: var(--accent-label-dark);
+    --accent-hover-fallback: var(--accent-label-light);
+
+    --action-create-ink: #6ee7b7;
+    --action-create-fill: #142a23;
+    --action-complete-ink: #fcd34d;
+    --action-complete-fill: #2c2414;
+    --action-conversation-ink: #ff998a;
+    --action-conversation-fill: #2d1b19;
+    --action-find-ink: #7dd3fc;
+    --action-find-fill: #152534;
+    --action-launch-ink: #d2d6e0;
+    --action-launch-fill: #21242d;
+
+    --warning: #fcd34d;
+    --warning-fill: #2c2414;
+    --error: #fda4af;
+    --error-fill: #31191f;
+
+    --code-background: #0c0d10;
+    --code-inline-background: #1d2028;
+    --code-header-background: #14161b;
+    --syntax-comment: #8b93a5;
+    --syntax-string: #9ee09e;
+    --syntax-number: #f7a78e;
+    --syntax-keyword: #f499b5;
+    --syntax-function: #8bc6fb;
+    --syntax-type: #f3cf82;
+    --syntax-tag: #ff949c;
+    --syntax-escape: #7ed8d6;
+
+    --popover-shadow: 0 14px 36px -6px #00000080, 0 2px 8px -1px #0000004d;
+  }
+}
+
+:root:not([data-acrylic]) {
+  --surface-tint: var(--surface-solid);
+  --glass-contrast-weight: 0%;
+  --bevel-light: transparent;
+  --bevel-shadow: transparent;
+}
+
+.shell.dim {
+  --glass-label: var(--text-secondary);
+  --glass-description: var(--text-tertiary);
+  --glass-metadata: var(--text-muted-solid);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root {
+    --surface-tint: var(--surface-solid);
+    --read-layer: var(--surface-solid);
+    --edit-layer: var(--surface-solid);
+    --chrome-layer: var(--nav-fill);
+    --glass-contrast-weight: 0%;
+    --glass-edge: var(--control-border);
+    --glass-hairline: var(--border);
+    --bevel-light: transparent;
+    --bevel-shadow: transparent;
+    --blur-refraction: 0px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root { --glass-contrast-weight: 100%; }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --focus: Highlight;
+    --selection-marker: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-normal: 0ms;
+  }
+}
