@@ -1,10 +1,10 @@
 # Order Design System
 
-Order is a keyboard-first Windows 11 command launcher and AI companion surface inspired by **Raycast**, **PowerToys Run**, **T3 Code**, **Orca**, and future **Desktop Mate**–style 3D companions.
+Order is a keyboard-first Windows 11 command launcher and AI companion surface.
 
 ## Core Aesthetic Principles
 
-1. **Obsidian Glass & Precision Instrument (No AI Slop)**
+1. **Obsidian Glass & Precision Instrument**
    - **Dark mode** uses deep neutral obsidian charcoal (`#111215`, `#17191e`, `#1f222a`), never washed-out slate or purple-to-blue SaaS gradients.
    - **Light mode** uses crisp porcelain alabaster (`#fafbfc`, `#f0f2f6`, `#e7ebf2`) with clean dark ink (`#111318`).
    - **Unified single-sheet glass & full `0%–100%` tint**: Native Windows 11 Acrylic (`acrylic`), Compatibility Acrylic (`acrylic-accent`), blur-free **Clear glass** (`clear`, keeping background window text readable), or Solid (`none`). The tint slider spans the full `0%` (completely transparent) to `100%` (completely solid) range (default `35%`), with adaptive glass text-shadow and translucent selection fills at low tint.
@@ -21,6 +21,6 @@ Order is a keyboard-first Windows 11 command launcher and AI companion surface i
    - Asynchronous AI activity uses calm, purposeful motion (`order-shimmer`, `order-pulse`, `order-fade-up`), disabled automatically under `prefers-reduced-motion: reduce`.
 
 4. **Surface Discipline**
-   - **Main bar (Launcher)**: User actions, quick capture/attach, fuzzy match highlighting, quiet Raycast-style footer with split `<kbd>` keycaps, generous `520px` max height.
+   - **Main bar (Launcher)**: User actions, quick capture/attach, fuzzy match highlighting, quiet footer with split `<kbd>` keycaps, generous `520px` max height.
    - **AI Popup**: Sleek message-from-AI card that auto-sizes vertically to fit content (up to 65% work-area height), draggable from the entire header, with distinct Markdown headings, inline code pills, language-labeled code blocks, and collapsible activity pills.
    - **Settings**: Single unified sidebar chrome (no duplicate top title bar), clean full-perimeter controls, elevated popovers, and a realistic live appearance preview.

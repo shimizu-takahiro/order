@@ -124,7 +124,7 @@ The host coordinates focus, visibility and placement through the native window l
 
 Mechanisms, each measured before the build:
 
-- **Hide method.** Cloaking with `DWMWA_CLOAK`, as Command Palette does. At start-up the window is shown once while cloaked, with `DWMWA_TRANSITIONS_FORCEDISABLED` set. `dismiss()` cloaks it, calls `ShowWindow(SW_HIDE)` so that Windows activates the previous application, then `ShowWindow(SW_SHOWNOACTIVATE)` while still cloaked. `summon()` removes the cloak. This halves the median against plain show, because showing a window activates it and costs about 10 ms before the foreground can be taken. A cloaked window does not catch clicks.
+- **Hide method.** Cloaking with `DWMWA_CLOAK`. At start-up the window is shown once while cloaked, with `DWMWA_TRANSITIONS_FORCEDISABLED` set. `dismiss()` cloaks it, calls `ShowWindow(SW_HIDE)` so that Windows activates the previous application, then `ShowWindow(SW_SHOWNOACTIVATE)` while still cloaked. `summon()` removes the cloak. This halves the median against plain show, because showing a window activates it and costs about 10 ms before the foreground can be taken. A cloaked window does not catch clicks.
 - **Taking the foreground.** `SetForegroundWindow` directly after the hotkey message, which Windows permits for a registered hotkey, then `MoveFocus` on the WebView2 controller. Not Tauri's `set_focus()`, which injects an Alt key press when `SetForegroundWindow` fails. The input nudge is not used: it did not help.
 - **Escape.** The launcher hides on Escape key-up, not key-down. Otherwise the previous application receives the rest of the key press: a full-screen browser left full-screen.
 - **State while hidden.** The hidden or cloaked page is not throttled. Content it changes while hidden is on screen in the first frame after a summon, so the launcher prepares its next state (draft, list position) on dismiss. It stops animations and timers while hidden.
@@ -178,7 +178,7 @@ One Vite project builds the launcher, popup and on-demand Settings window. Each 
 | `ui/src/types.ts` | Payload types generated from the Rust definitions by `npm run types` |
 | `ui/src/glass.css` | The glass style sheet for the launcher and popup |
 
-**Why the state machine is in the page.** The catalogue is small: a few dozen actions, the workspaces, and at most a few hundred task rows. Filtering it in the page keeps a key press to a single frame with no inter-process call, and avoids the dropped-keystroke and stale-result faults recorded for other launchers.
+**Why the state machine is in the page.** The catalogue is small: a few dozen actions, the workspaces, and at most a few hundred task rows. Filtering it in the page keeps a key press to a single frame with no inter-process call, avoiding dropped keystrokes and stale results from asynchronous filtering.
 
 **Input methods.** The composer tracks `compositionstart` and `compositionend` and checks `isComposing` on every key event. While composing it forwards nothing to the state machine except text changes.
 
@@ -260,10 +260,10 @@ The Windows adapter starts scripts suspended, assigns a kill-on-close job, and r
 
 The [delivery adapter](../src-tauri/src/registered/output.rs) resolves the output destination at review time. After a successful script it checks that the configuration, active workspace and submission still match the review. Cancellation, truncated output, an unsuccessful exit or a missing target leave the result in command activity. A failed delivery keeps the text available to copy.
 
-* Clipboard and manual copy use the same Windows Unicode text writer. The launcher owns the open clipboard while Windows takes ownership of the text buffer.
-* Paste captures the foreground window and focused control before showing the launcher. A real target expires on focus loss. Delivery checks the original identities and focus before sending text to that control. Native edit controls can accept multiline replacement. Other controls receive one line of text, and the receiving application decides how to handle it. [Windows text target](../crates/order-win/src/text_target.rs)
-* Prompt starts a new ASK turn through the current workspace agent. The current conversation and the script's input files stay separate.
-* Note uses the note service for the reviewed vault, date and heading. If the destination changes before the command finishes, delivery stops.
+- Clipboard and manual copy use the same Windows Unicode text writer. The launcher owns the open clipboard while Windows takes ownership of the text buffer.
+- Paste captures the foreground window and focused control before showing the launcher. A real target expires on focus loss. Delivery checks the original identities and focus before sending text to that control. Native edit controls can accept multiline replacement. Other controls receive one line of text, and the receiving application decides how to handle it. [Windows text target](../crates/order-win/src/text_target.rs)
+- Prompt starts a new ASK turn through the current workspace agent. The current conversation and the script's input files stay separate.
+- Note uses the note service for the reviewed vault, date and heading. If the destination changes before the command finishes, delivery stops.
 
 ## Attachments
 
@@ -338,8 +338,6 @@ The shell builds provider-neutral text, image and file parts. `AgentAdapter` pre
 
 [Provider profiles](../crates/order-core/src/providers.rs) supply startup arguments, discovery rules, permission modes, sign-in hints and the Copilot session-event flag. The built-in table describes Copilot, Gemini, Claude and Codex. The same ACP transport accepts custom profiles with an absolute entry point. Workspace and prompt references resolve against the loaded profiles. History keeps the original agent ID and display name so the transcript stays readable when a profile goes away.
 
-T3 Code separates provider-specific extensions from its orchestration adapter. Its Claude adapter uses the Claude Agent SDK and its Codex adapter uses the app-server protocol. Orca's shared ACP server routes requests by provider session ID and removes inherited permission overrides when launching Copilot. Order uses the same routing boundary and keeps its popup thread ID independent of the provider session ID. [T3 Code provider adapter](https://github.com/pingdotgg/t3code/blob/7305e2241deef5038797fb67f9b2f3315befd463/packages/provider-core/src/server/ProviderAdapter.ts) · [Orca Copilot launch spec](https://github.com/stablyai/orca/blob/bb4b5cd69748cb0e5110f6b56dc62f3700e493f3/src/main/copilot/copilot-acp-launch-spec.ts)
-
 ### ACP client
 
 | Part | Behaviour |
@@ -403,7 +401,7 @@ The host snapshots the workspace, model preference and permission policy when a 
 - To continue a thread whose session is no longer open, the service calls `session/load` with the stored provider session id, discards the replayed history, and then sends the new prompt.
 - A thread with no completed turn is never loaded this way; a known Copilot CLI issue makes such a load fail. It is restarted as a new session.
 - If the agent is running but cannot reopen the session (it lacks `session/load` and `session/resume`, or answers the request with an error), the turn goes to a new session. Sign-in, launch, crash and timeout failures stay errors, because the saved session may open once they are fixed. The adapter reports the first case as `ResumeUnavailable`; a connection the protocol library closed locally is not an answer from the agent.
-- Whenever a turn starts a new session for a thread that already has answered turns (after that fallback, after a failed restored turn, or after a stricter permission policy closed the session), the earlier turns go ahead of the new message as one text block, oldest first. The newest turns are kept within about 16,000 tokens, and an oversized newest turn keeps its start and end. The turn records `restored` (turns sent, turns left out) in history, and the popup shows it as a note. This follows T3 Code's recovery of a lost provider session; Orca likewise announces a fresh session rather than restoring silently.
+- Whenever a turn starts a new session for a thread that already has answered turns (after that fallback, after a failed restored turn, or after a stricter permission policy closed the session), the earlier turns go ahead of the new message as one text block, oldest first. The newest turns are kept within about 16,000 tokens, and an oversized newest turn keeps its start and end. The turn records `restored` (turns sent, turns left out) in history, and the popup shows it as a note.
 
 ### Presenter events
 

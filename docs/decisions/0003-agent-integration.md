@@ -18,8 +18,6 @@ Copilot CLI offers three integration surfaces:
 
 Measured with Copilot CLI 1.0.114 before the build: both of the first two surfaces work, including an image question, a file link, a file-edit approval and a session reload. The ACP handshake took 5.3 s on the first launch of the day and 0.6 s afterwards.
 
-T3 Code and Orca both drive Copilot through ACP.
-
 ## Decision
 
 1. **Order implements one ACP version 1 client in Rust** and uses it for every agent.
@@ -50,7 +48,7 @@ Negative:
 - The client advertises no file-system or terminal services. The agent uses its own tools, and its own permission checks apply.
 - The client advertises form elicitation support (`clientCapabilities.elicitation.form`) for non-sensitive structured inputs.
 - Permission option ids from the agent are returned unchanged. Order never synthesizes an option.
-- `COPILOT_ALLOW_ALL` and `COPILOT_ASSISTED_APPROVAL` are removed from the child's environment, following Orca's source.
+- `COPILOT_ALLOW_ALL` and `COPILOT_ASSISTED_APPROVAL` are removed from the child's environment.
 - The child runs with `--no-auto-update`, so a background update cannot stall a question.
 - The CLI path is resolved explicitly, because a VS Code shim named `copilot.exe` can precede the real CLI on `PATH`.
 

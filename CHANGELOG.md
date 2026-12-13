@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 Initial public open-source release of **Order** for Windows 11 x64.
 
 ### Features
+
 - **Low-latency Windows 11 launcher:** System tray host with `Alt+Space` global hotkey, cloaked WebView2 summoning, keyboard and pointer parity, fuzzy match highlighting, split `<kbd>` keycaps, clipboard paste, drag-and-drop intake, and native GDI rectangle screen capture (`Ctrl+Shift+S`).
 - **Obsidian Glass UI & Clear transparency:** Deep neutral charcoal dark theme, crisp porcelain light theme, automatic Windows system accent adaptation with warm coral-ember fallback, full `0%–100%` glass tint slider, and blur-free **Clear glass (see through)** mode alongside Windows Acrylic, Compatibility Acrylic, and Solid backdrops.
 - **Generalized PKM Notes & Vault system (`[vault]`):**

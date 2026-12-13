@@ -7,7 +7,7 @@
 The user wants Alt+Space. That combination has two complications on Windows:
 
 1. It is the system shortcut that opens the foreground window's system menu.
-2. Other launchers and assistants, such as PowerToys Run and the ChatGPT app, default to it or to nearby combinations.
+2. Another installed application may already have registered the combination globally.
 
 Windows offers two mechanisms for a global hotkey:
 
@@ -16,15 +16,7 @@ Windows offers two mechanisms for a global hotkey:
 | `RegisterHotKey` | Windows delivers a `WM_HOTKEY` message to one registered owner | Only one program can own a combination. Registration fails with error 1409 if it is taken |
 | Low-level keyboard hook (`WH_KEYBOARD_LL`) | Windows calls the program for every key press in the system, and the program may swallow keys | The program's code runs in the path of every key press; Windows removes a hook that responds too slowly |
 
-What other launchers do:
-
-- PowerToys Run registers Alt+Space with `RegisterHotKey` and `MOD_NOREPEAT`. It falls back to a low-level hook only if registration fails. A comment in its source says it uses a registered hotkey "so that it can get focus".
-- Command Palette and Flow Launcher also use `RegisterHotKey`, with a hook as an opt-in setting.
-- Command Palette's developers added the hook setting because registration "doesn't always explicitly fail if the OS reserves that hotkey".
-
 Windows gives the handler of a registered hotkey the right to take the foreground when the hotkey fires. A hook is not known to carry that right. Windows also removes a low-level hook, without notice, if its callback exceeds a time limit.
-
-Measured on a machine running PowerToys, ChatGPT and Claude: registering Alt+Space succeeded, as do Alt+Shift+Space, Ctrl+Space and Win+Alt+Space. Ctrl+Alt+Space is taken. This shows the slot is free. It does not show that a key press reaches Order while another program has a keyboard hook, or that the system menu stays closed.
 
 ## Decision
 
@@ -44,11 +36,10 @@ Positive:
 Negative:
 
 - If another program takes Alt+Space first, the user must change one of the two settings.
-- A bare Windows-key hotkey, which Raycast offers, is impossible without a hook.
 
 ## Validation
 
-Checked on a prototype before the build, with PowerToys, ChatGPT and Claude running:
+Checked on a prototype before the build:
 
 1. Press the hotkey 100 times over several foreground applications, including a full-screen one and an elevated one. Every press must reach Order.
 2. The foreground window's system menu must never open.

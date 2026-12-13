@@ -14,8 +14,6 @@ The cheapest design would hand the job to the Windows snipping tool. Research ru
 | The new `ms-screenclip://capture/image` URI with a callback | The result can be redeemed only by an app with package identity. Order is an unpackaged desktop app |
 | Sending Win+Shift+S and watching the clipboard | Depends on the user's Snipping Tool settings, gives no cancel signal, and leaves Order guessing when it is finished |
 
-What other capture tools do: ShareX, PowerToys ZoomIt and PowerToys Text Extractor copy the screen with GDI and draw their own selection overlay. ShareX added an HDR path only in version 22, as an option.
-
 ## Decision
 
 1. **Order implements the capture itself.**
@@ -47,7 +45,7 @@ Positive:
 Negative:
 
 - More code than delegating: capture, overlay, selection, encoding.
-- **HDR displays.** GDI capture is not colour-managed, and washed-out colours are reported on HDR displays. The README lists this limit. The remedy is a floating-point capture through DXGI desktop duplication with tone mapping, as ShareX 22 does; it is listed under Future work in the [spec](../spec.md#future-work).
+- **HDR displays.** GDI capture is not colour-managed, and washed-out colours are reported on HDR displays. The release notes and spec list this limit. The remedy is a floating-point capture through DXGI desktop duplication with tone mapping; it is listed under Future work in the [spec](../spec.md#future-work).
 - Order must make sure its own windows have left the screen before copying. `DwmFlush` does not guarantee that.
 
 ## Alternatives considered

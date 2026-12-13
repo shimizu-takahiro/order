@@ -30,7 +30,7 @@
   --drop-wash: #fafbfcb8;
   --chrome-sheen: #11131808;
 
-  /* Native Windows accent + signature warm-coral fallback (zero purple slop) */
+  /* Native Windows accent + signature warm-coral fallback */
   --accent-fallback: #d94e3b;
   --accent-ink: var(--native-accent-light-ink, #9f291c);
   --accent-fill-anchor: #b83727;
@@ -171,7 +171,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Dark theme — Deep Neutral Obsidian Charcoal (Raycast / T3 Code / Orca inspired) */
+    /* Dark theme — Deep Neutral Obsidian Charcoal */
     --surface-solid: #111215;
     --surface-elevated: #17191e;
     --subtle-fill: #191b21;
@@ -251,7 +251,9 @@
   --glass-metadata: var(--text-muted-solid);
 }
 
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+@media (prefers-reduced-transparency: reduce),
+(prefers-contrast: more),
+(forced-colors: active) {
   :root {
     --surface-tint: var(--surface-solid);
     --read-layer: var(--surface-solid);
@@ -267,7 +269,9 @@
 }
 
 @media (prefers-contrast: more) {
-  :root { --glass-contrast-weight: 100%; }
+  :root {
+    --glass-contrast-weight: 100%;
+  }
 }
 
 @media (forced-colors: active) {

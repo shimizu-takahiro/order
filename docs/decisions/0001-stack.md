@@ -10,7 +10,7 @@ The Windows x64 release links the MSVC runtime dynamically and relies on an inst
 
 The requirements that constrain the stack:
 
-1. The launcher must have a Liquid Glass surface and a translucent HTML and Markdown view, like Raycast's.
+1. The launcher must have a translucent glass surface and an HTML and Markdown view.
 2. The launcher must appear with no perceptible delay.
 3. Order needs deep Windows integration: a global hotkey, clipboard formats, drops from Explorer and browsers, screen capture, a window that appears without taking focus.
 4. Order drives an agent CLI as a child process over the Agent Client Protocol.
@@ -20,8 +20,6 @@ The project targets Rust, Tauri v2 and `pulldown-cmark`.
 
 Facts that bear on the choice:
 
-- The reference product, Raycast for Windows, renders its UI as HTML in WebView2 over an acrylic backdrop, inside a native host. The look is therefore reachable with a web view.
-- Raycast chose a WPF host over Tauri because Tauri "gives you less control on the native side" and was too young to "bet the company on".
 - The Agent Client Protocol has an official Rust library and no official .NET library.
 - Tauri v2 documents every window feature Order needs, and its Windows behaviour has known rough edges: backdrop performance while dragging, drag-and-drop modes, focus after show, and first-show flashes.
 - No published measurement exists for how fast a hidden WebView2 window can be shown.
@@ -37,14 +35,13 @@ Facts that bear on the choice:
 
 Positive:
 
-- One language for the shell, the agent client, the Obsidian logic and the Windows calls.
+- One language for the shell, the agent client, the vault logic and the Windows calls.
 - The official ACP library is available.
-- Chromium handles text input, input methods, HTML, CSS blur and the SVG refraction filter.
-- Raycast's objection about native control is answered by item 3, at the cost of writing that Win32 code.
+- Chromium handles text input, input methods, HTML, CSS blur and specular glass highlights.
 
 Negative:
 
-- Each web view costs memory. Raycast reports about 50 MB for an empty one on macOS; the Windows figure is unknown.
+- Each web view costs memory. The Windows figure is unknown.
 - Summon latency depends on WebView2 behaviour that Order does not control.
 - Drops need a bridge to recover file paths; see [ADR 0007](0007-attachment-intake.md).
 - Tauri moves quickly; the version is pinned and upgraded deliberately.
@@ -57,16 +54,15 @@ Both pages use Svelte 5. The state machine and matcher remain plain TypeScript a
 
 | Alternative | Why not chosen |
 | --- | --- |
-| WPF host with the same web UI in WebView2 (Raycast's Windows design) | Mature windowing and drag-and-drop, but a second language, no official ACP library, and the same web-view risks. **The fallback if WebView2 ever stops meeting the summon or glass requirements** |
 | Fully native UI in WPF or WinUI 3 | Best summon latency, but the translucent HTML and Markdown view would have to be rebuilt by hand, and WinUI 3 has slow start-up without ahead-of-time compilation |
 | Electron | Bundles its own Chromium; larger and slower to start for no gain on Windows |
 | Native Rust GUI toolkit | No HTML view, and input-method support is a known weak point |
 
 ## Dissent on record
 
-The Windows platform research ended with a different recommendation: a native WPF launcher bar, with WebView2 used only for the answer popup, and Tauri avoided because its whole UI is a web view whose summon latency nobody has published. Its strongest point is that three of the four reference launchers are WPF or WPF-hosted.
+The Windows platform research ended with a different recommendation: a native WPF launcher bar, with WebView2 used only for the answer popup, and Tauri avoided because its whole UI is a web view whose summon latency nobody has published. Its strongest point is that a native WPF host avoids web-view activation overhead on the launcher hot path.
 
-This decision stands against that recommendation for three reasons: Rust/Tauri keeps the host and ACP client in one language; the desired look is a translucent HTML view, which the reference product itself builds in WebView2; and the agent protocol's official library is in Rust. Both positions agreed that the summon measurement decides, so it was measured before anything else was built; see Validation.
+This decision stands against that recommendation for three reasons: Rust/Tauri keeps the host and ACP client in one language; the desired look is a translucent HTML and Markdown view; and the agent protocol's official library is in Rust. Both positions agreed that summon latency decides, so it was verified on prototypes before anything else was built; see Validation.
 
 ## Validation
 
@@ -75,7 +71,7 @@ Checked on prototypes before the build:
 | Check | Passes when | Result |
 | --- | --- | --- |
 | Summon | Hotkey to focused text field is 50 ms or less at the 95th percentile, with no flash | Passed with cloaking: 31.8 ms to the painted frame and 38.9 ms to the screen at the 95th percentile, on a glass window with system acrylic |
-| Glass and popup | The window drags smoothly with its backdrop, and the popup can appear without taking focus | Passed. The native control Raycast feared losing was reached through the window handle, as item 3 of the decision intends |
+| Glass and popup | The window drags smoothly with its backdrop, and the popup can appear without taking focus | Passed. The required native window control was reached through the window handle, as item 3 of the decision intends |
 | Paste and drop | File paths and browser images both arrive | Passed; see [ADR 0007](0007-attachment-intake.md) |
 
 ## Revisit when
