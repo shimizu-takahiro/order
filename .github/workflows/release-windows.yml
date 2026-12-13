@@ -2,6 +2,11 @@ name: Windows release qualification
 
 on:
   workflow_dispatch:
+    inputs:
+      run_private_desktop_suites:
+        description: 'Run private-desktop interactive WebView2 suites (requires a non-elevated Windows desktop runner)'
+        type: boolean
+        default: false
   push:
     tags:
       - 'v*.*.*'
@@ -77,6 +82,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo build --release --locked --offline -p order-agent --example scripted_agent
       - name: Exercise the release executable on a private desktop
+        if: inputs.run_private_desktop_suites == true
         run: node tools/release/functional.mjs target/order-release/cargo/release
       - name: Upload verified release artifacts
         uses: actions/upload-artifact@v7
@@ -116,10 +122,10 @@ jobs:
             echo "No release artifacts found in dist/" >&2
             exit 1
           fi
-          if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" "${files[@]}" --clobber
+          if gh release view "$tag" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "$tag" "${files[@]}" --clobber --repo "${GITHUB_REPOSITORY}"
           else
-            args=(--draft --title "Order ${tag} (Windows x64)")
+            args=(--draft --title "Order ${tag} (Windows x64)" --repo "${GITHUB_REPOSITORY}")
             if [[ "$tag" == *-* ]]; then
               args+=(--prerelease)
             fi

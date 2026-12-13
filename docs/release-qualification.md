@@ -1,6 +1,6 @@
 # Windows release qualification
 
-Run from the repository root on 64-bit Windows with an x64 MSVC Rust toolchain, Visual Studio C++ Build Tools and Node 22.18 or later. Use the [installation prerequisites](../README.md#install) for the runtime. Start with a clean checkout on a test machine. The [Windows release workflow](../.github/workflows/release-windows.yml) qualifies the build and uploads verified artifacts on manual dispatch, and publishes a draft GitHub Release when triggered by a `v*` tag.
+Run from the repository root on 64-bit Windows with an x64 MSVC Rust toolchain, Visual Studio C++ Build Tools and Node 22.18 or later. Use the [installation prerequisites](../README.md#install) for the runtime. Start with a clean checkout on a test machine. The [Windows release workflow](../.github/workflows/release-windows.yml) builds and verifies the unsigned installer, portable archive, notices, SBOM, checksums, and per-user install/uninstall lifecycle on GitHub-hosted `windows-2025` runners, and publishes a draft GitHub Release when triggered by a `v*.*.*` tag. Because GitHub-hosted Windows runners run elevated (which Order intentionally refuses), private-desktop GUI suites (`tools/release/functional.mjs`) run locally on a non-elevated Windows 11 desktop or via the opt-in `run_private_desktop_suites` input on a non-elevated runner.
 
 ## Build and verify
 
