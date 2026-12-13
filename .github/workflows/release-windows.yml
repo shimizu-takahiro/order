@@ -25,7 +25,7 @@ jobs:
       CARGO_INCREMENTAL: '0'
       ORDER_SKIP_PERFORMANCE: '1'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Verify release tag matches package versions
@@ -46,7 +46,7 @@ jobs:
             throw "Release tag '$tag' does not match package version '$expected'."
           }
           Write-Output "Verified tag $tag matches package.json, Cargo.toml, and tauri.conf.json ($pkgVersion)."
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -94,11 +94,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Download verified release artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: order-windows-x64-dist
           path: dist
