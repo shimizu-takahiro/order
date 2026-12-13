@@ -26,7 +26,7 @@ tauri-plugin-dialog = "2"
 tauri-plugin-global-shortcut = "2"
 tauri-plugin-single-instance = "2"
 webview2-com = "0.39"
-notify = "8"
+notify = "9"
 tokio = { version = "1", features = ["time", "net"] }
 tempfile = "3"
 image = { version = "0.25", default-features = false, features = ["bmp", "png", "jpeg", "gif", "webp", "ico", "tiff"] }
@@ -35,7 +35,7 @@ uuid = { version = "1", features = ["v4"] }
 mime_guess = "2"
 html5ever = "0.40"
 reqwest = { version = "0.13", default-features = false, features = ["blocking", "native-tls"] }
-windows = { version = "0.62", features = ["Win32_Foundation"] }
+windows = { version = "0.101", features = ["Win32_Foundation"] }
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]
@@ -43,4 +43,4 @@ custom-protocol = ["tauri/custom-protocol"]
 [dev-dependencies]
 sha2 = "0.11"
 tauri-utils = { version = "2.11", features = ["html-manipulation-2"] }
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Security", "Win32_System_StationsAndDesktops", "Win32_System_JobObjects", "Win32_System_Pipes", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse"] }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Security", "Win32_System_StationsAndDesktops", "Win32_System_JobObjects", "Win32_System_Pipes", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse"] }

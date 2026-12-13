@@ -14,7 +14,7 @@ anyhow = "1"
 serde_json = "1"
 tokio = { version = "1", features = ["process", "sync", "time", "rt", "macros", "io-util"] }
 tokio-util = { version = "0.7", features = ["compat", "rt"] }
-windows-sys = { version = "0.61", features = ["Win32_Foundation","Win32_System_JobObjects","Win32_Security","Win32_System_Threading","Win32_System_Diagnostics_ToolHelp"] }
+windows-sys = { version = "0.101", features = ["Win32_Foundation","Win32_System_JobObjects","Win32_Security","Win32_System_Threading","Win32_System_Diagnostics_ToolHelp"] }
 base64 = "0.23"
 url = "2"
 dunce = "1"
