@@ -4,16 +4,19 @@ on:
   workflow_dispatch:
   push:
     tags:
-      - 'v*'
+      - 'v*.*.*'
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: windows-release-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
+  checks:
+    uses: ./.github/workflows/windows.yml
+
   qualify:
     runs-on: windows-2025
     timeout-minutes: 60
@@ -25,6 +28,24 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Verify release tag matches package versions
+        if: github.ref_type == 'tag'
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $pkgVersion = (Get-Content -LiteralPath package.json -Raw | ConvertFrom-Json).version
+          $tauriVersion = (Get-Content -LiteralPath src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $cargoToml = Get-Content -LiteralPath Cargo.toml -Raw
+          $wsMatch = [regex]::Match($cargoToml, '(?ms)^\[workspace\.package\][ \t]*\r?\n(.*?)(?=^\[|\z)')
+          $cargoMatch = [regex]::Match($wsMatch.Groups[1].Value, '(?m)^version\s*=\s*"([^"]+)"')
+          $cargoVersion = $cargoMatch.Groups[1].Value
+          if ($pkgVersion -cne $tauriVersion -or $pkgVersion -cne $cargoVersion) {
+            throw "Version mismatch across manifests: package.json=$pkgVersion, tauri.conf.json=$tauriVersion, Cargo.toml=$cargoVersion"
+          }
+          $expected = "v$pkgVersion"
+          if ($tag -cne $expected) {
+            throw "Release tag '$tag' does not match package version '$expected'."
+          }
+          Write-Output "Verified tag $tag matches package.json, Cargo.toml, and tauri.conf.json ($pkgVersion)."
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -66,9 +87,10 @@ jobs:
           retention-days: 14
 
   publish-draft-release:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: qualify
-    runs-on: windows-2025
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+    needs: [checks, qualify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
@@ -84,9 +106,31 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $tag = $env:GITHUB_REF_NAME
-          $files = Get-ChildItem -LiteralPath dist -File | ForEach-Object { $_.FullName }
-          gh release create $tag @files `
-            --draft `
-            --title "Order $tag (Windows x64)" `
-            --generate-notes
+          set -euo pipefail
+          shopt -s nullglob
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          notes_file="docs/releases/${version}.md"
+          files=(dist/*)
+          if [[ ${#files[@]} -eq 0 ]]; then
+            echo "No release artifacts found in dist/" >&2
+            exit 1
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${files[@]}" --clobber
+          else
+            args=(--draft --title "Order ${tag} (Windows x64)")
+            if [[ "$tag" == *-* ]]; then
+              args+=(--prerelease)
+            fi
+            if [[ -f "$notes_file" ]]; then
+              rendered="$(mktemp)"
+              sed -e "s|](../../|](https://github.com/${GITHUB_REPOSITORY}/blob/${tag}/|g" \
+                  -e "s|](../|](https://github.com/${GITHUB_REPOSITORY}/blob/${tag}/docs/|g" \
+                  "$notes_file" > "$rendered"
+              args+=(--notes-file "$rendered")
+            else
+              args+=(--generate-notes)
+            fi
+            gh release create "$tag" "${files[@]}" "${args[@]}"
+          fi
